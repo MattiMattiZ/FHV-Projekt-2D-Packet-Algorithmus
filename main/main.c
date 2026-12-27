@@ -9,6 +9,7 @@ FILE* truckF = fopen("data/Truck.csv", "r");         //Aufruf für Truck.csv
 
  if (truckF == NULL){                                //falls das dokument nicht geöffnet werden kann
     printf ("file für truck konnte nicht geöffnet werden"); 
+    fclose (truckF); 
   return 1;
  }
 char header[256]; 
@@ -27,8 +28,30 @@ if (boxF == NULL){
   printf("file für Paket konnte nicht geöffnet werden"); 
   return 1; 
 }
-Paket boxesMax [256] = {0}; 
-fscanf
+Paket boxes [256] = {0}; 
+int packageCount = 0; 
+int resultP = 4; 
+fscanf(boxF,"%d"); 
+while (packageCount < 256 && resultP == 4){
+  resultP = fscanf (boxF, "%d, %d, %d, %d", &boxes[packageCount].ID, &boxes[packageCount].length, &boxes[packageCount].weight, &boxes[packageCount].width);
+  if (resultP == 4){
+        boxes[packageCount].y = -1;
+        boxes[packageCount].x =  -1; 
+    packageCount = packageCount + 1; 
+  }
+}
+if (resultP =! 4){
+  printf("file is not complete\n"); 
+  fclose (boxF); 
+  return 1; 
+}
+fclose(boxF); 
+
+
+for (int i; i < packageCount;i++){
+  printf("%d, %d, %d, %d", boxes[i].ID, boxes[i].length, boxes[i].weight, boxes[i].width); 
+}
+
 
  
  return 0; 
