@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "Boxes.h"
 #include "Truck.h" 
-
+#include "sorting.h"
 int main(){
 
 
@@ -20,7 +20,7 @@ fscanf(truckF, " ,%d", &truck1.MaxWeight);    // ab hier: mit Komma
 fscanf(truckF, " ,%d", &truck1.width);
 fscanf(truckF, " ,%d", &truck1.length); 
 
-printf("%d, %d, %d, %d", truck1.MaxSpace, truck1.MaxWeight, truck1.width, truck1.length);          //zum checken ob es funktioniert
+printf("%d, %d, %d, %d\n", truck1.MaxSpace, truck1.MaxWeight, truck1.width, truck1.length);          //zum checken ob es funktioniert
 
 FILE *boxF = fopen("data/boxes.csv", "r");  //file für Pakete 
 
@@ -31,7 +31,7 @@ if (boxF == NULL){
 Paket boxes [256] = {0}; 
 int packageCount = 0; 
 int resultP = 4; 
-fscanf(boxF,"%d"); 
+fgets(header, sizeof(header), boxF); 
 while (packageCount < 256 && resultP == 4){
   resultP = fscanf (boxF, "%d, %d, %d, %d", &boxes[packageCount].ID, &boxes[packageCount].length, &boxes[packageCount].weight, &boxes[packageCount].width);
   if (resultP == 4){
@@ -49,7 +49,7 @@ fclose(boxF);
 
 
 for (int i; i < packageCount;i++){
-  printf("%d, %d, %d, %d", boxes[i].ID, boxes[i].length, boxes[i].weight, boxes[i].width); 
+  printf("%d, %d, %d, %d\n", boxes[i].ID, boxes[i].length, boxes[i].weight, boxes[i].width); 
 }
 
 

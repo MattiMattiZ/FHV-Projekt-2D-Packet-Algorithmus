@@ -8,3 +8,5 @@ Woche 2: weitere Wartungen an den Repositories, Readme wurde bearbeitet, und pro
 Woche 3: keine Großen änderungen, repositories wurden weiterhin organisiert. 
 
 Woche 4: anfang an den Programmierungsarbeiten, Header dateien wurden hergestellt für die main c datei. Boxes und Truck wurde definiert. und es gäbe schon mal eine struktur zu den Arbeiten.
+
+Woche 5: struktur wurde fertig gestellt. leichte arbeit am algorithmus steht an, csv dateien können geöffnet werden 
