@@ -40,7 +40,7 @@ while (packageCount < 256 && resultP == 4){
     packageCount = packageCount + 1; 
   }
 }
-if (resultP =! 4){
+if (resultP != 4 && resultP != EOF){
   printf("file is not complete\n"); 
   fclose (boxF); 
   return 1; 
